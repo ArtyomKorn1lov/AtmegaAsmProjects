@@ -36,7 +36,7 @@ uint8_t calculateSimpleMathExample(uint8_t x, uint8_t y)
 
 uint8_t calculateMediumMathExample(uint8_t x, uint8_t y, uint8_t z, uint8_t a, uint8_t b, uint8_t c)
 {
-    return ((x - 5) * (y / 2) + z) / ((a - 11) * (b / c));
+    return ((x - 5) * (y / 2) + z) / ((11 - a) * (b / c));
 }
 
 uint8_t calculateHighMathExample(uint8_t a, uint8_t b, uint8_t c, uint8_t d, uint8_t x, uint8_t y, uint8_t z)
@@ -51,7 +51,7 @@ void calculateBytes()
     Serial.println(subtraction(255, 187));
     Serial.println(multiply(34, 7));
     Serial.println(division(243, 28));
-    Serial.println(modulo(231, 13));
+    Serial.println(modulo(243, 28));
     Serial.println(calculateSimpleMathExample(12, 8));
     Serial.println(calculateMediumMathExample(17, 21, 34, 5, 9, 1));
     Serial.println(calculateHighMathExample(56, 2, 13, 8, 17, 21, 7));
