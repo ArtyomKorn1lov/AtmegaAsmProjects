@@ -14,18 +14,12 @@ calc_res_4_adr: .space 1
 
 printResultByteDigit:
     sts value_for_serial_print_adrs, r16
-    rcall serialPrintNumber
+    rcall serialPrintByte
     ret
 
 printChar:
     sts value_for_serial_print_adrs, r16
     rcall serialPrintChar
-    ret
-
-printLineBreak:
-    ldi r16, '\n'
-    sts value_for_serial_print_adrs, r16
-    rcall printChar
     ret
 
 // Простые операции с числами
@@ -35,14 +29,14 @@ simpleOperations:
     ldi r17, 58
     add r16, r17
     rcall printResultByteDigit
-    rcall printLineBreak
+    rcall serialPrintLineBreak
 
     // 255 - 187
     ldi r16, 255
     ldi r17, 187
     sub r16, r17
     rcall printResultByteDigit
-    rcall printLineBreak
+    rcall serialPrintLineBreak
 
     // 34 * 7
     ldi r16, 34
@@ -50,24 +44,24 @@ simpleOperations:
     mul r16, r17
     mov r16, r0
     rcall printResultByteDigit
-    rcall printLineBreak
+    rcall serialPrintLineBreak
 
     // 243 / 28
     ldi r16, 243
     sts div_dividend_adr, r16
     ldi r16, 28
     sts div_divider_adr, r16
-    rcall executeDiv
+    rcall byteExecuteDiv
     lds r16, mod_result_adr
     sts mod_byte_result_adr, r16
     lds r16, div_result_adr
     rcall printResultByteDigit
-    rcall printLineBreak
+    rcall serialPrintLineBreak
 
     // 243 % 28
     lds r16, mod_byte_result_adr
     rcall printResultByteDigit
-    rcall printLineBreak
+    rcall serialPrintLineBreak
     ret
 
 // (12 * 4) / 8
@@ -79,10 +73,10 @@ calcultateSimpleExample:
     sts div_dividend_adr, r16
     ldi r16, 8
     sts div_divider_adr, r16
-    rcall executeDiv
+    rcall byteExecuteDiv
     lds r16, div_result_adr
     rcall printResultByteDigit
-    rcall printLineBreak
+    rcall serialPrintLineBreak
     ret
 
 // ((17 - 5) * (21 / 2) + 34) / ((11 - 5) * (9 / 1))
@@ -95,7 +89,7 @@ calculateMediumExample:
     sts div_dividend_adr, r16
     ldi r16, 2
     sts div_divider_adr, r16
-    rcall executeDiv
+    rcall byteExecuteDiv
     lds r16, div_result_adr
     lds r17, calc_res_1_adr
     mul r16, r17
@@ -111,7 +105,7 @@ calculateMediumExample:
     sts div_dividend_adr, r16
     ldi r16, 1
     sts div_divider_adr, r16
-    rcall executeDiv
+    rcall byteExecuteDiv
     lds r16, div_result_adr
     sts calc_res_3_adr, r16
     lds r16, calc_res_2_adr
@@ -123,10 +117,10 @@ calculateMediumExample:
     sts div_dividend_adr, r16
     lds r16, calc_res_2_adr
     sts div_divider_adr, r16
-    rcall executeDiv
+    rcall byteExecuteDiv
     lds r16, div_result_adr
     rcall printResultByteDigit
-    rcall printLineBreak
+    rcall serialPrintLineBreak
     ret
 
 // ((56 * 2) + (13 * 8 - 8 / 13)) / ((17 + 21 + 7) * 4) - (7 * 7 * 7) / (17 * 17 + 56 * 21 + 13 * 21)
@@ -145,7 +139,7 @@ calculateHighExample:
     sts div_dividend_adr, r16
     ldi r16, 13
     sts div_divider_adr, r16
-    rcall executeDiv
+    rcall byteExecuteDiv
     lds r16, div_result_adr
     sts calc_res_3_adr, r16
     lds r16, calc_res_2_adr
@@ -169,7 +163,7 @@ calculateHighExample:
     sts div_dividend_adr, r16
     lds r16, calc_res_2_adr
     sts div_divider_adr, r16
-    rcall executeDiv
+    rcall byteExecuteDiv
     lds r16, div_result_adr
     sts calc_res_1_adr, r16
     ldi r16, 7
@@ -207,14 +201,14 @@ calculateHighExample:
     sts div_dividend_adr, r16
     lds r16, calc_res_3_adr
     sts div_divider_adr, r16
-    rcall executeDiv
+    rcall byteExecuteDiv
     lds r16, div_result_adr
     sts calc_res_2_adr, r16
     lds r16, calc_res_1_adr
     lds r17, calc_res_2_adr
     sub r16, r17
     rcall printResultByteDigit
-    rcall printLineBreak
+    rcall serialPrintLineBreak
     ret
 
 calculateByteDigits:
@@ -243,7 +237,7 @@ calculateByteDigits:
     rcall printChar
     ldi r16, ':'
     rcall printChar
-    rcall printLineBreak
+    rcall serialPrintLineBreak
     rcall serialPrintLine
     rcall simpleOperations
     rcall calcultateSimpleExample

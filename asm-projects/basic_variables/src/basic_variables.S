@@ -27,6 +27,7 @@ onLoop:
     breq onLoop
 
     rcall calculateByteDigits
+    rcall calculateIntDigits
 
     ldi r16, 1
     sts ready_flag_adr, r16
